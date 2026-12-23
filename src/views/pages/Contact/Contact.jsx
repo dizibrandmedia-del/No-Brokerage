@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { MapPin, Phone, Mail, CheckCircle, Building2 } from 'lucide-react';
+import { MapPin, Phone, Mail, CheckCircle } from 'lucide-react';
 import { motion } from 'framer-motion';
 import Input from '../../components/Input/Input';
 import Button from '../../components/Button/Button';

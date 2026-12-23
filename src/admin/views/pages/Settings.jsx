@@ -40,18 +40,6 @@ const normalizeWhatsAppPhone = (rawPhone) => {
   return digits;
 };
 
-const defaultPropertyTypes = [
-  'Apartment',
-  'House / Villa',
-  'Plot / Land',
-  'Commercial',
-  'PG / Co-living',
-  'Warehouse / Godown',
-  'Penthouse',
-  'Shop / Showroom',
-  'Office Space'
-];
-
 const Settings = () => {
   const { user, adminProfile, logAction } = useAuth();
   
@@ -63,28 +51,6 @@ const Settings = () => {
   const [newPassword, setNewPassword] = useState('');
   const [confirmPassword, setConfirmPassword] = useState('');
   const [passwordLoading, setPasswordLoading] = useState(false);
-
-  // Site Stats settings (Dynamic)
-  const [siteStats, setSiteStats] = useState({
-    cities_count: 'Serving 3 Cities',
-    consultants_count: '100+ Property Consultants',
-    sellers_count: '100+ Trusted Sellers',
-    buyers_count: '1000+ Active Buyers'
-  });
-  const [statsLoading, setStatsLoading] = useState(false);
-
-  // Office Branches settings (Dynamic)
-  const [branches, setBranches] = useState([
-    { id: 1, city: 'Ghazipur', title: 'Corporate Branch 1', address: 'Baxupur Ghazipur Uttar Pradesh Near Allahabad Bank' },
-    { id: 2, city: 'Varanasi', title: 'Corporate Branch 2', address: 'Paharia Varanasi Uttarpradesh' },
-    { id: 3, city: 'Lucknow', title: 'Corporate Branch 3', address: 'Gomtinagar Extension Lucknow' }
-  ]);
-  const [branchesLoading, setBranchesLoading] = useState(false);
-
-  // Property Types settings (Dynamic)
-  const [propertyTypes, setPropertyTypes] = useState(defaultPropertyTypes);
-  const [typesLoading, setTypesLoading] = useState(false);
-  const [newTypeInput, setNewTypeInput] = useState('');
 
   // Contact info (phone + website) used on the public website
   const [contactInfo, setContactInfo] = useState(DEFAULT_CONTACT_INFO);
@@ -124,15 +90,6 @@ const Settings = () => {
 
   const fetchSystemSettings = async () => {
     try {
-      const { data: statsData } = await systemSettingsService.getSetting('site_stats');
-      if (statsData?.value) setSiteStats(statsData.value);
-
-      const { data: branchData } = await systemSettingsService.getSetting('office_branches');
-      if (branchData?.value && Array.isArray(branchData.value)) setBranches(branchData.value);
-
-      const { data: typeData } = await systemSettingsService.getSetting('property_types');
-      if (typeData?.value && Array.isArray(typeData.value)) setPropertyTypes(typeData.value);
-
       const { data: contactData } = await systemSettingsService.getSetting('contact_info');
       if (contactData?.value && typeof contactData.value === 'object') {
         setContactInfo({ ...DEFAULT_CONTACT_INFO, ...contactData.value });

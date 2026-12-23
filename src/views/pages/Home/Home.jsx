@@ -12,7 +12,6 @@ import TrustBadge from '../../components/TrustBadge/TrustBadge';
 import PropertyCard from '../../components/PropertyCard/PropertyCard';
 import ScrollReveal from '../../components/Motion/ScrollReveal';
 import SplitText from '../../components/Motion/SplitText';
-import CounterNumber from '../../components/Motion/CounterNumber';
 import TiltCard from '../../components/Motion/TiltCard';
 import { useLeadContext } from '../../../controllers/context/LeadContext';
 import { LEAD_SOURCES, LEAD_TYPES } from '../../../models/leadTypes';

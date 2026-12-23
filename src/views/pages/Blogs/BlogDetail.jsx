@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { useParams, Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
-import { ArrowLeft, Clock, User, Calendar, Share2, Tag, BookOpen } from 'lucide-react';
+import { ArrowLeft, Clock, User, Calendar, Share2, BookOpen } from 'lucide-react';
 import { supabase } from '../../../controllers/services/supabase';
 
 const BlogDetail = () => {
@@ -10,36 +10,35 @@ const BlogDetail = () => {
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
+    const fetchBlogDetail = async () => {
+      setLoading(true);
+      try {
+        // Check whether slug is UUID or string slug
+        let query = supabase.from('blogs').select('*').eq('is_published', true);
+        if (slug.includes('-')) {
+          query = query.eq('slug', slug);
+        } else {
+          query = query.or(`slug.eq.${slug},id.eq.${slug}`);
+        }
+
+        const { data, error } = await query.single();
+        if (error && error.code !== 'PGRST116') throw error;
+
+        if (!data) {
+          // Fallback search by id
+          const { data: fallbackData } = await supabase.from('blogs').select('*').eq('id', slug).single();
+          setBlog(fallbackData);
+        } else {
+          setBlog(data);
+        }
+      } catch (err) {
+        console.error('Error fetching blog detail:', err);
+      } finally {
+        setLoading(false);
+      }
+    };
     fetchBlogDetail();
   }, [slug]);
-
-  const fetchBlogDetail = async () => {
-    setLoading(true);
-    try {
-      // Check whether slug is UUID or string slug
-      let query = supabase.from('blogs').select('*').eq('is_published', true);
-      if (slug.includes('-')) {
-        query = query.eq('slug', slug);
-      } else {
-        query = query.or(`slug.eq.${slug},id.eq.${slug}`);
-      }
-
-      const { data, error } = await query.single();
-      if (error && error.code !== 'PGRST116') throw error;
-
-      if (!data) {
-        // Fallback search by id
-        const { data: fallbackData } = await supabase.from('blogs').select('*').eq('id', slug).single();
-        setBlog(fallbackData);
-      } else {
-        setBlog(data);
-      }
-    } catch (err) {
-      console.error('Error fetching blog detail:', err);
-    } finally {
-      setLoading(false);
-    }
-  };
 
   const formatDate = (dateStr) => {
     if (!dateStr) return '';

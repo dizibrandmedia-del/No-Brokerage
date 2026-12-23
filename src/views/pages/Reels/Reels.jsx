@@ -159,7 +159,7 @@ const Reels = () => {
         if (audio) audio.pause();
       }
     });
-  }, [activeReelIndex, reels]);
+  }, [activeReelIndex, reels, user]);
 
   const togglePlayState = (reelId) => {
     const isPlaying = playStates[reelId] ?? true;

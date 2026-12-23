@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
-import { Search, Clock, User, ArrowRight, BookOpen, Tag } from 'lucide-react';
+import { Search, Clock, User, ArrowRight, BookOpen } from 'lucide-react';
 import { supabase } from '../../../controllers/services/supabase';
 import SplitText from '../../components/Motion/SplitText';
 import ScrollReveal from '../../components/Motion/ScrollReveal';
