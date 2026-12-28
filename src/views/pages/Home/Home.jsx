@@ -3,7 +3,7 @@ import React, { useState, useEffect, memo, useCallback } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 import {
-  CheckCircle, Users, Building, MapPin, MessageCircle, Home as HomeIcon,
+  CheckCircle, Users, Building, MapPin, Home as HomeIcon,
   Key, Briefcase, Map, ShieldCheck, ChevronDown, Search, Eye,
   ThumbsUp, Landmark, Compass, Paintbrush, Truck
 } from 'lucide-react';
@@ -11,7 +11,6 @@ import Button from '../../components/Button/Button';
 import TrustBadge from '../../components/TrustBadge/TrustBadge';
 import PropertyCard from '../../components/PropertyCard/PropertyCard';
 import ScrollReveal from '../../components/Motion/ScrollReveal';
-import SplitText from '../../components/Motion/SplitText';
 import TiltCard from '../../components/Motion/TiltCard';
 import { useLeadContext } from '../../../controllers/context/LeadContext';
 import { LEAD_SOURCES, LEAD_TYPES } from '../../../models/leadTypes';
@@ -21,7 +20,14 @@ import { mapDbPropertyToUi } from '../../../controllers/services/dbMapping';
 import { SERVICE_AREA_PINCODES } from '../../../controllers/utils/locationValidator';
 import { getSystemSetting } from '../../../controllers/services/systemSettingsService';
 import { useSiteSettings } from '../../../controllers/context/SiteSettingsContext';
+import PropertyHero from './PropertyHero';
 import './Home.css';
+
+const neighborhoodPhotos = {
+  'assi ghat': '/neighborhoods/assi-ghat.jpg',
+  'gomti nagar': '/neighborhoods/gomti-nagar.jpg',
+  'mahua bagh': '/neighborhoods/ghazipur.jpg',
+};
 
 const IconMap = {
   Home: HomeIcon, Key: Key, Briefcase: Briefcase, Users: Users, Map: Map, Building: Building, ShieldCheck: ShieldCheck,
@@ -152,7 +158,7 @@ const Home = () => {
   const { openPopup } = useLeadContext();
   const { whatsappPhone } = useSiteSettings();
   const navigate = useNavigate();
-
+  const [totals, setTotals] = useState(null);
   const [properties, setProperties] = useState([]);
   const [loading, setLoading] = useState(true);
   const [categories, setCategories] = useState([
@@ -222,6 +228,7 @@ const Home = () => {
 
         const { count: buildersCount } = await supabase.from('builder_projects').select('*', { count: 'exact', head: true });
 
+        setTotals({ buyCount, rentCount, pgCount });
         setCategories([
           { id: 'c1', title: 'Buy Property', count: `${buyCount || 0}+`, icon: 'Home' },
           { id: 'c2', title: 'Rent Property', count: `${rentCount || 0}+`, icon: 'Key' },
@@ -247,7 +254,7 @@ const Home = () => {
         const { data: neighborhoodData } = await supabase.from('neighborhoods').select('*').limit(4);
         if (neighborhoodData) {
           setNeighborhoods(neighborhoodData.map(n => ({
-            id: n.id, name: n.name, city: n.city, priceTrend: n.price_trend, image: n.image_url
+            id: n.id, name: n.name, city: n.city, priceTrend: n.price_trend, image: neighborhoodPhotos[n.name?.trim().toLowerCase()] || n.image_url
           })));
         }
 
@@ -269,59 +276,7 @@ const Home = () => {
   return (
     <div className="home-page">
       {/* Hero Section */}
-      <section className="hero-section" style={{ position: 'relative', overflow: 'hidden' }}>
-        <motion.div
-          className="hero-bg"
-          initial={{ scale: 1.15 }}
-          animate={{ scale: 1 }}
-          transition={{ duration: 2, ease: [0.22, 1, 0.36, 1] }}
-        />
-        <div className="hero-overlay"></div>
-        <div className="container hero-content">
-          <SplitText
-            text="Buy • Sell • Rent • Build"
-            className="hero-title"
-            as="h1"
-            delay={0.1}
-          />
-          <h1 className="hero-title" style={{ marginTop: '-0.5rem' }}>
-            <span className="gradient-text">Without Brokerage</span>
-          </h1>
-
-          <motion.p
-            className="hero-subtitle"
-            initial={{ opacity: 0, y: 20, filter: 'blur(4px)' }}
-            animate={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
-            transition={{ duration: 0.6, delay: 0.3 }}
-          >
-            Find verified properties, trusted builders, construction services, and local opportunities without paying brokerage.
-          </motion.p>
-
-          <motion.div
-            className="hero-actions"
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.5 }}
-          >
-            <Button
-              variant="accent"
-              icon={MessageCircle}
-              magnetic
-              onClick={() => window.open(generateWhatsAppLink('Hi NOBROKERAGE, I am looking for properties.', whatsappPhone), '_blank')}
-            >
-              Chat on WhatsApp
-            </Button>
-            <Button
-              variant="outline"
-              magnetic
-              style={{ borderColor: 'white', color: 'white' }}
-              onClick={handleOpenVerifiedListPopup}
-            >
-              Get Verified Property List
-            </Button>
-          </motion.div>
-        </div>
-      </section>
+      <PropertyHero totals={totals} onVerified={handleOpenVerifiedListPopup} whatsappPhone={whatsappPhone} />
 
       {/* Trust Section */}
       <section className="trust-section">
@@ -408,6 +363,12 @@ const Home = () => {
               </ScrollReveal>
             ))}
           </div>
+          <details className="neighborhood-credits">
+            <summary>Photo credits</summary>
+            <p><a href="https://commons.wikimedia.org/wiki/File:Assi_Ghat_boats_Varanasi.jpg">Assi Ghat boats, Varanasi</a> by Rados&#322;aw Botev (<a href="https://creativecommons.org/licenses/by/3.0/pl/">CC BY 3.0 PL</a>)</p>
+            <p><a href="https://commons.wikimedia.org/wiki/File:GOMTI_NAGAR_RIVER_FRONT.jpg">Gomti Nagar River Front</a> by Pallavi962, cropped by Logan (<a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>)</p>
+            <p>Mahua Bagh card features <a href="https://commons.wikimedia.org/wiki/File:Tomb_of_Lord_Cornwallis.jpg">Lord Cornwallis Tomb, Ghazipur</a> by PiMaur (<a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0</a>).</p>
+          </details>
         </div>
       </section>
 

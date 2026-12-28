@@ -36,13 +36,28 @@ const navItems = [
 const MainLayout = () => {
   const isScrolled = useScroll(50);
   const location = useLocation();
-  const { openPopup } = useLeadContext();
+  const { openPopup, isPopupOpen } = useLeadContext();
   const { user, openLoginPopup } = useAuth();
   const { whatsappPhone, phoneDisplay, supportEmail, websiteUrl, phoneTel } = useSiteSettings();
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [isDarkMode, setIsDarkMode] = useState(false);
   const [newsletterEmail, setNewsletterEmail] = useState('');
   const [newsletterStatus, setNewsletterStatus] = useState('idle');
+
+  useEffect(() => {
+    if (!isMobileMenuOpen) return;
+    const desktop = window.matchMedia('(min-width: 1000px)');
+    const closeMenu = () => setIsMobileMenuOpen(false);
+    const onKey = (event) => {
+      if (event.key === 'Escape') closeMenu();
+    };
+    desktop.addEventListener('change', closeMenu);
+    document.addEventListener('keydown', onKey);
+    return () => {
+      desktop.removeEventListener('change', closeMenu);
+      document.removeEventListener('keydown', onKey);
+    };
+  }, [isMobileMenuOpen]);
 
   const handleNewsletterSubmit = async (e) => {
     e.preventDefault();
@@ -65,28 +80,22 @@ const MainLayout = () => {
   };
 
   useEffect(() => {
-    // Auto Lead Popup
+    const key = 'autoPopupShown';
+    if (isPopupOpen) {
+      localStorage.setItem(key, 'true');
+      return;
+    }
+    if (localStorage.getItem(key)) return;
+
     const timer = setTimeout(() => {
-      if (!sessionStorage.getItem('autoPopupShown')) {
-        openPopup('Get Verified Properties In Your City', LEAD_SOURCES.HOME_PAGE_AUTO, LEAD_TYPES.BUYER);
-        sessionStorage.setItem('autoPopupShown', 'true');
-      }
-    }, 12000); // 12 seconds
+      if (localStorage.getItem(key)) return;
+      if (location.pathname === '/' && window.matchMedia('(min-width: 1000px)').matches) return;
+      localStorage.setItem(key, 'true');
+      openPopup('Get Verified Properties In Your City', LEAD_SOURCES.HOME_PAGE_AUTO, LEAD_TYPES.BUYER);
+    }, 2500);
 
-    // Exit Intent Popup
-    const handleMouseLeave = (e) => {
-      if (e.clientY <= 0 && !sessionStorage.getItem('exitPopupShown')) {
-        openPopup('Want Verified Property Deals?', LEAD_SOURCES.EXIT_INTENT, LEAD_TYPES.BUYER);
-        sessionStorage.setItem('exitPopupShown', 'true');
-      }
-    };
-    document.addEventListener('mouseleave', handleMouseLeave);
-
-    return () => {
-      clearTimeout(timer);
-      document.removeEventListener('mouseleave', handleMouseLeave);
-    };
-  }, [openPopup]);
+    return () => clearTimeout(timer);
+  }, [openPopup, isPopupOpen, location.pathname]);
 
   useEffect(() => {
     if (isDarkMode) {
@@ -104,7 +113,7 @@ const MainLayout = () => {
       <CursorGlow />
 
       {/* Global Header */}
-      <header className={`global-header ${isScrolled ? (isDarkMode ? 'glass-dark' : 'glass') : ''}`}>
+      <header className={`global-header ${isScrolled ? 'scrolled' : ''}`}>
         <div className="container header-container">
           <Link to="/" className="logo header-logo-container">
             <motion.img
@@ -127,7 +136,6 @@ const MainLayout = () => {
                   className="nav-item"
                   style={{
                     position: 'relative',
-                    padding: '0.4rem 0.8rem',
                     color: isActive ? 'var(--accent)' : 'var(--text-main)',
                     fontWeight: isActive ? '700' : '500',
                   }}
@@ -158,7 +166,6 @@ const MainLayout = () => {
                 className="nav-item"
                 style={{
                   position: 'relative',
-                  padding: '0.4rem 0.8rem',
                   color: location.pathname === '/chat' ? 'var(--accent)' : 'var(--text-main)',
                 }}
               >
@@ -193,7 +200,7 @@ const MainLayout = () => {
                 border: 'none',
                 color: 'var(--text-main)',
                 cursor: 'pointer',
-                marginRight: '0.5rem',
+
                 display: 'flex',
                 alignItems: 'center',
               }}
@@ -245,6 +252,9 @@ const MainLayout = () => {
             )}
             <motion.button
               className="mobile-menu-toggle"
+              aria-label={isMobileMenuOpen ? 'Close menu' : 'Open menu'}
+              aria-expanded={isMobileMenuOpen}
+              aria-controls="mobile-navigation"
               onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
               whileTap={{ scale: 0.85 }}
             >
@@ -257,12 +267,33 @@ const MainLayout = () => {
         <AnimatePresence>
           {isMobileMenuOpen && (
             <motion.div
-              className="mobile-nav glass-dark"
-              initial={{ height: 0, opacity: 0 }}
-              animate={{ height: 'auto', opacity: 1 }}
-              exit={{ height: 0, opacity: 0 }}
-              transition={{ type: 'spring', stiffness: 350, damping: 28 }}
+              key="menu-backdrop"
+              className="menu-backdrop"
+              aria-hidden="true"
+              onClick={() => setIsMobileMenuOpen(false)}
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              transition={{ duration: 0.2 }}
+            />
+          )}
+          {isMobileMenuOpen && (
+            <motion.nav
+              key="menu-drawer"
+              id="mobile-navigation"
+              aria-label="Mobile navigation"
+              className="mobile-nav"
+              initial={{ x: '-100%' }}
+              animate={{ x: 0 }}
+              exit={{ x: '-100%' }}
+              transition={{ duration: 0.24, ease: 'easeOut' }}
             >
+              <div className="mobile-nav-heading">
+                <img src={logoImg} alt="No Brokerage" width="64" height="64" />
+                <button type="button" aria-label="Close menu" onClick={() => setIsMobileMenuOpen(false)}>
+                  <X size={24} />
+                </button>
+              </div>
               <Link to="/" className="mobile-nav-item" onClick={() => setIsMobileMenuOpen(false)}>Home</Link>
               <Link to="/buy" className="mobile-nav-item" onClick={() => setIsMobileMenuOpen(false)}>Buy</Link>
               <Link to="/sell" className="mobile-nav-item" onClick={() => setIsMobileMenuOpen(false)}>Sell</Link>
@@ -287,7 +318,7 @@ const MainLayout = () => {
                   </Button>
                 </div>
               )}
-            </motion.div>
+            </motion.nav>
           )}
         </AnimatePresence>
       </header>

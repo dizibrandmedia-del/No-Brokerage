@@ -300,6 +300,27 @@
 }
 
 /* WhatsApp Floater */
+.whatsapp-float-wrapper {
+  position: fixed;
+  right: 2rem;
+  bottom: 2rem;
+  z-index: 45;
+  display: flex;
+}
+
+@media (max-width: 768px) {
+  .whatsapp-float-wrapper {
+    right: calc(14px + env(safe-area-inset-right, 0px));
+    bottom: calc(22px + env(safe-area-inset-bottom, 0px));
+  }
+
+  .whatsapp-float-wrapper .whatsapp-floater {
+    inset: auto;
+    width: 50px;
+    height: 50px;
+  }
+}
+
 .whatsapp-floater {
   position: fixed;
   bottom: 2rem;
@@ -332,45 +353,66 @@
 /* Mobile Sticky Bar */
 .mobile-sticky-bar {
   display: none;
-  position: fixed;
-  bottom: 0;
-  left: 0;
-  right: 0;
-  background: var(--surface);
-  box-shadow: 0 -4px 10px rgba(0,0,0,0.1);
-  z-index: 40;
-  padding: 0.75rem 1rem;
-}
-
-.mobile-sticky-actions {
-  display: flex;
-  justify-content: space-between;
-  gap: 0.5rem;
-}
-
-.mobile-sticky-actions button {
-  flex: 1;
-  font-size: 0.8rem;
-  padding: 0.5rem;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 0.25rem;
 }
 
 @media (max-width: 768px) {
   .mobile-sticky-bar {
     display: block;
+    position: fixed;
+    inset-inline: 0;
+    bottom: 0;
+    z-index: 40;
+    padding: 6px;
+    border: 1px solid rgb(255 255 255 / 35%);
+    border-radius: 22px 22px 0 0;
+    padding-bottom: calc(6px + env(safe-area-inset-bottom, 0px));
+    background: var(--surface);
+    background: color-mix(in srgb, var(--surface) 92%, transparent);
+    -webkit-backdrop-filter: blur(24px);
+    backdrop-filter: blur(24px);
+    box-shadow: 0 6px 24px rgb(15 23 42 / 22%);
   }
-  .whatsapp-floater {
-    bottom: 5rem;
-    right: 1rem;
-    width: 50px;
-    height: 50px;
+
+  .mobile-sticky-actions {
+    display: grid;
+    grid-template-columns: 1fr 1.12fr 1fr;
+    gap: 4px;
+  }
+
+  .mobile-sticky-actions button {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 4px;
+    min-height: 54px;
+    padding: 5px 0;
+    border: none;
+    border-radius: 16px;
+    background: transparent;
+    color: var(--text-main);
+    font: 600 0.8rem/1.2 var(--font-family);
+  }
+
+  .sticky-whatsapp svg { color: #159b59; }
+
+  .mobile-sticky-actions .sticky-details {
+    background: var(--accent);
+    color: white;
+  }
+
+  .main-layout:has(.mobile-sticky-bar) .whatsapp-float-wrapper {
+    display: none;
   }
 }
 
 /* Lead Popup Overlay */
+html:has(.popup-overlay),
+body:has(.popup-overlay) {
+  overflow: hidden;
+  overscroll-behavior: none;
+}
+
 .popup-overlay {
   position: fixed;
   top: 0;
@@ -392,7 +434,10 @@
   width: 100%;
   max-width: 450px;
   position: relative;
-  overflow: hidden;
+  max-height: 100%;
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior: contain;
   box-shadow: var(--shadow-2xl);
 }
 

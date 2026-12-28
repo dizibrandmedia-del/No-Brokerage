@@ -1,5 +1,6 @@
 // src/views/pages/PropertyListing/PropertyListing.jsx
 import React, { useState, useMemo, useEffect, useDeferredValue } from 'react';
+import { useSearchParams } from 'react-router-dom';
 import { Map as MapIcon, List, SlidersHorizontal, MapPin, Search, Landmark } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
 import PropertyCard from '../../components/PropertyCard/PropertyCard';
@@ -11,7 +12,7 @@ import { SERVICE_AREA_PINCODES } from '../../../controllers/utils/locationValida
 import { getSystemSetting } from '../../../controllers/services/systemSettingsService';
 import './PropertyListing.css';
 
-const CITIES = ['Ghazipur', 'Varanasi', 'Lucknow'];
+import { cities as CITIES, budgets, categories } from '../searchOptions';
 
 const PropertyListing = ({ type = 'Buy' }) => {
   const [viewMode, setViewMode] = useState('list');
@@ -19,12 +20,16 @@ const PropertyListing = ({ type = 'Buy' }) => {
   const [loading, setLoading] = useState(true);
   const [citiesList] = useState(CITIES);
 
+  const [params] = useSearchParams();
+  const city = params.get('city');
+  const bhk = params.get('bhk');
   // Filter States
-  const [filterCity, setFilterCity] = useState('');
-  const [filterLocality, setFilterLocality] = useState('');
-  const [filterBhk, setFilterBhk] = useState([]);
-  const [filterType, setFilterType] = useState([]);
-  const [filterBudget, setFilterBudget] = useState('');
+  const [filterCity, setFilterCity] = useState(CITIES.includes(city) ? city : '');
+  const [filterLocality, setFilterLocality] = useState(params.get('locality') || '');
+  const [filterBhk, setFilterBhk] = useState(['1', '2', '3', '4+'].includes(bhk) ? [bhk] : []);
+  const category = Object.values(categories).find(name => name === params.get('category'));
+  const [filterType, setFilterType] = useState(category ? [category] : []);
+  const [filterBudget, setFilterBudget] = useState(params.get('budget') || '');
   const [availablePropertyTypes, setAvailablePropertyTypes] = useState([
     'Apartment', 'House / Villa', 'Plot / Land', 'Commercial', 'PG / Co-living', 'Warehouse / Godown', 'Penthouse'
   ]);
@@ -115,6 +120,7 @@ const PropertyListing = ({ type = 'Buy' }) => {
       if (filterType.length > 0) {
         const isMatch = filterType.some((selectedType) => {
           const dbType = (p.property_type || '').toLowerCase();
+          if (selectedType === categories.Commercial) return /commercial|warehouse|office|shop|godown/.test(dbType);
           const keywords = selectedType.toLowerCase().split(/[\s/]+/);
           return keywords.some((kw) => kw.length > 1 && dbType.includes(kw));
         });
@@ -123,15 +129,13 @@ const PropertyListing = ({ type = 'Buy' }) => {
 
       if (filterBudget) {
         const price = parseFloat(p.rawPrice || 0);
-        if (filterBudget === 'under50' && price > 5000000) return false;
-        if (filterBudget === '50to100' && (price < 5000000 || price > 10000000)) return false;
-        if (filterBudget === '1crto3cr' && (price < 10000000 || price > 30000000)) return false;
-        if (filterBudget === 'above3cr' && price < 30000000) return false;
+        const range = budgets[type].find(([id]) => id === filterBudget);
+        if (range && (price < range[2] || price > range[3])) return false;
       }
 
       return true;
     });
-  }, [properties, deferredCity, deferredLocality, filterBhk, filterType, filterBudget]);
+  }, [properties, deferredCity, deferredLocality, filterBhk, filterType, filterBudget, type]);
 
   return (
     <div className="listing-page bg-gray-50">
@@ -239,10 +243,7 @@ const PropertyListing = ({ type = 'Buy' }) => {
                   onChange={(e) => setFilterBudget(e.target.value)}
                 >
                   <option value="">Any Budget</option>
-                  <option value="under50">Under 50 Lacs</option>
-                  <option value="50to100">50 Lacs - 1 Cr</option>
-                  <option value="1crto3cr">1 Cr - 3 Cr</option>
-                  <option value="above3cr">Above 3 Cr</option>
+                  {budgets[type].map(([id, label]) => <option key={id} value={id}>{label}</option>)}
                 </select>
               </div>
             </div>
@@ -266,7 +267,7 @@ const PropertyListing = ({ type = 'Buy' }) => {
             <div className="filter-group">
               <label className="filter-label">Property Type</label>
               <div className="pill-group">
-                {availablePropertyTypes.map((ptype) => (
+                {Array.from(new Set([...availablePropertyTypes, ...filterType])).map((ptype) => (
                   <motion.button
                     key={ptype}
                     whileTap={{ scale: 0.9 }}

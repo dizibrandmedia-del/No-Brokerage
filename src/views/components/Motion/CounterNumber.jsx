@@ -12,7 +12,7 @@ const CounterNumber = ({
   style = {},
 }) => {
   const ref = useRef(null);
-  const isInView = useInView(ref, { once: true, margin: '-50px' });
+  const isInView = useInView(ref, { once: true, margin: '0px 0px 100px 0px' });
   const [displayValue, setDisplayValue] = useState(0);
 
   // Extract raw number if value is string like "10,000+"

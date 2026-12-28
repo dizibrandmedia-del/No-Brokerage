@@ -18,13 +18,7 @@ const WhatsAppFloater = () => {
   };
 
   return (
-    <div
-      style={{
-        position: 'fixed',
-        bottom: '2rem',
-        right: '2rem',
-        zIndex: 50,
-      }}
+    <div className="whatsapp-float-wrapper"
       onMouseEnter={() => setIsHovered(true)}
       onMouseLeave={() => setIsHovered(false)}
     >

@@ -11,24 +11,15 @@ import '../components.css';
 const MobileStickyBar = () => {
   const { openPopup } = useLeadContext();
   const { whatsappPhone } = useSiteSettings();
-  const [isVisible, setIsVisible] = useState(true);
-  const [lastScrollY, setLastScrollY] = useState(0);
+  const [isVisible, setIsVisible] = useState(() => window.scrollY <= 8);
   const shouldReduceMotion = useReducedMotion();
 
   useEffect(() => {
-    const handleScroll = () => {
-      const currentScrollY = window.scrollY;
-      if (currentScrollY > lastScrollY && currentScrollY > 150) {
-        setIsVisible(false); // Hide on scroll down
-      } else {
-        setIsVisible(true); // Show on scroll up
-      }
-      setLastScrollY(currentScrollY);
-    };
-
+    const handleScroll = () => setIsVisible(window.scrollY <= 8);
+    handleScroll();
     window.addEventListener('scroll', handleScroll, { passive: true });
     return () => window.removeEventListener('scroll', handleScroll);
-  }, [lastScrollY]);
+  }, []);
 
   const handleWhatsApp = () => {
     const msg = "Hi, I'm looking for property options in Ghazipur / Varanasi / Lucknow.";
@@ -47,23 +38,15 @@ const MobileStickyBar = () => {
     <AnimatePresence>
       {isVisible && (
         <motion.div
-          className="mobile-sticky-bar glass"
-          initial={{ y: 100, opacity: 0 }}
-          animate={{ y: 0, opacity: 1 }}
-          exit={{ y: 100, opacity: 0 }}
-          transition={
-            shouldReduceMotion
-              ? { duration: 0.2 }
-              : { type: 'spring', stiffness: 350, damping: 25 }
-          }
-          style={{
-            borderTop: '1px solid rgba(255, 255, 255, 0.2)',
-            backdropFilter: 'blur(16px)',
-          }}
+          className="mobile-sticky-bar"
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          exit={{ opacity: 0 }}
+          transition={{ duration: shouldReduceMotion ? 0 : 0.18, ease: 'easeOut' }}
         >
           <div className="mobile-sticky-actions">
             <motion.button
-              className="text-accent"
+              className="sticky-whatsapp"
               onClick={handleWhatsApp}
               whileTap={{ scale: 0.9 }}
               whileHover={{ y: -2 }}
@@ -72,7 +55,7 @@ const MobileStickyBar = () => {
               <span>WhatsApp</span>
             </motion.button>
             <motion.button
-              className="text-primary font-bold"
+              className="sticky-details"
               onClick={handleGetDetails}
               whileTap={{ scale: 0.9 }}
               whileHover={{ y: -2 }}
@@ -81,7 +64,7 @@ const MobileStickyBar = () => {
               <span>Get Details</span>
             </motion.button>
             <motion.button
-              className="text-muted"
+              className="sticky-app"
               onClick={handleDownloadApp}
               whileTap={{ scale: 0.9 }}
               whileHover={{ y: -2 }}
