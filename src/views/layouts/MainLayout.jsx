@@ -80,7 +80,7 @@ const MainLayout = () => {
   };
 
   useEffect(() => {
-    const key = 'autoPopupShown';
+    const key = 'autoPopupShown:v2';
     if (isPopupOpen) {
       localStorage.setItem(key, 'true');
       return;
@@ -89,13 +89,12 @@ const MainLayout = () => {
 
     const timer = setTimeout(() => {
       if (localStorage.getItem(key)) return;
-      if (location.pathname === '/' && window.matchMedia('(min-width: 1000px)').matches) return;
       localStorage.setItem(key, 'true');
       openPopup('Get Verified Properties In Your City', LEAD_SOURCES.HOME_PAGE_AUTO, LEAD_TYPES.BUYER);
     }, 2500);
 
     return () => clearTimeout(timer);
-  }, [openPopup, isPopupOpen, location.pathname]);
+  }, [openPopup, isPopupOpen]);
 
   useEffect(() => {
     if (isDarkMode) {

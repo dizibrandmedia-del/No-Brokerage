@@ -31,7 +31,7 @@ const MobileStickyBar = () => {
   };
 
   const handleDownloadApp = () => {
-    alert("Redirecting to App Store / Play Store");
+    window.open('https://play.google.com/store/apps/details?id=com.nobrokerage.app', '_blank', 'noopener,noreferrer');
   };
 
   return (
@@ -65,6 +65,7 @@ const MobileStickyBar = () => {
             </motion.button>
             <motion.button
               className="sticky-app"
+              aria-label="Download app on Google Play"
               onClick={handleDownloadApp}
               whileTap={{ scale: 0.9 }}
               whileHover={{ y: -2 }}
