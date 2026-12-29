@@ -135,7 +135,7 @@ const Careers = () => {
                 Current Openings ({careers.length})
               </h2>
               <p style={{ color: 'var(--text-muted)', fontSize: '0.95rem', marginTop: '0.25rem' }}>
-                Join our mission to make real estate 100% brokerage-free.
+                Help buyers and owners connect directly without brokerage fees.
               </p>
             </div>
           </div>

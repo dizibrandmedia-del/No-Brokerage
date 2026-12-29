@@ -12,6 +12,8 @@ import {
   Phone
 } from 'lucide-react';
 
+const displayName = person => person?.full_name?.trim() || 'Unnamed user';
+
 const Users = () => {
   const { user, adminProfile } = useAuth();
   const {
@@ -170,10 +172,10 @@ const Users = () => {
                         <td>
                           <div className="user-info-cell">
                             <div className="avatar">
-                              {item.full_name.charAt(0).toUpperCase()}
+                              {displayName(item).charAt(0).toUpperCase()}
                             </div>
                             <div>
-                              <p className="user-name">{item.full_name}</p>
+                              <p className="user-name">{displayName(item)}</p>
                               <p className="user-email">{item.phone_number || 'No phone'}</p>
                             </div>
                           </div>
@@ -195,7 +197,7 @@ const Users = () => {
                             <td style={{ textAlign: 'right' }}>
                               {adminProfile?.role === 'Super Admin' && item.id !== user?.id && (
                                 <button
-                                  onClick={() => handleToggleAdminStatus(item.id, item.status, item.full_name)}
+                                  onClick={() => handleToggleAdminStatus(item.id, item.status, displayName(item))}
                                   className="btn btn-secondary btn-sm"
                                   style={{ color: item.status === 'Active' ? 'var(--danger)' : 'var(--success)' }}
                                 >
@@ -233,14 +235,14 @@ const Users = () => {
                                   </button>
                                 )}
                                 <button
-                                  onClick={() => handleToggleUserStatus(item.id, item.status, item.full_name)}
+                                  onClick={() => handleToggleUserStatus(item.id, item.status, displayName(item))}
                                   className="btn btn-secondary btn-sm"
                                   style={{ color: item.status === 'disabled' ? 'var(--success)' : 'var(--danger)' }}
                                 >
                                   {item.status === 'disabled' ? 'Enable' : 'Disable'}
                                 </button>
                                 <button
-                                  onClick={() => handleDeleteUser(item.id, item.full_name)}
+                                  onClick={() => handleDeleteUser(item.id, displayName(item))}
                                   className="btn btn-danger btn-sm"
                                   style={{ padding: '6px' }}
                                 >
@@ -271,9 +273,9 @@ const Users = () => {
 
             <div style={{ textAlign: 'center', marginBottom: '20px' }}>
               <div className="avatar" style={{ height: '56px', width: '56px', fontSize: '20px', margin: '0 auto 10px auto' }}>
-                {selectedUser.full_name.charAt(0).toUpperCase()}
+                {displayName(selectedUser).charAt(0).toUpperCase()}
               </div>
-              <h4 style={{ fontSize: '15px', fontWeight: 700 }}>{selectedUser.full_name}</h4>
+              <h4 style={{ fontSize: '15px', fontWeight: 700 }}>{displayName(selectedUser)}</h4>
               <p style={{ fontSize: '12px', color: 'var(--text-muted)', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '4px', marginTop: '2px' }}>
                 <Calendar size={13} /> Registered {new Date(selectedUser.created_at).toLocaleDateString()}
               </p>
@@ -309,14 +311,14 @@ const Users = () => {
 
             <div style={{ display: 'flex', gap: '10px', marginTop: '24px' }}>
               <button
-                onClick={() => handleToggleUserStatus(selectedUser.id, selectedUser.status, selectedUser.full_name)}
+                onClick={() => handleToggleUserStatus(selectedUser.id, selectedUser.status, displayName(selectedUser))}
                 className="btn btn-secondary"
                 style={{ flex: 1, color: selectedUser.status === 'disabled' ? 'var(--success)' : 'var(--danger)' }}
               >
                 {selectedUser.status === 'disabled' ? 'Enable Account' : 'Disable Account'}
               </button>
               <button
-                onClick={() => handleDeleteUser(selectedUser.id, selectedUser.full_name)}
+                onClick={() => handleDeleteUser(selectedUser.id, displayName(selectedUser))}
                 className="btn btn-danger"
                 style={{ padding: '10px' }}
               >

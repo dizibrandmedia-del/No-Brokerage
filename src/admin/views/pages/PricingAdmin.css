@@ -1,0 +1,15 @@
+.price-admin section{padding:clamp(14px,2vw,26px);border:1px solid #8995ab44;border-radius:18px;background:var(--bg-card,transparent)}
+.price-admin .pa-tabs{display:flex;gap:10px;margin:22px 0 12px}
+.price-admin button{padding:11px 16px;border:1px solid transparent;border-radius:10px;background:#b91c36;color:white;font-weight:600;cursor:pointer}
+.price-admin button[aria-pressed=false]{background:transparent;border-color:#8594af66;color:inherit}
+.price-admin button:disabled{opacity:.55;cursor:default}
+.price-admin label{display:grid;gap:6px;min-width:0;font-size:13px;font-weight:600}
+.price-admin input,.price-admin select{width:100%;min-width:0;max-width:360px;box-sizing:border-box;padding:10px;border-radius:9px;border:1px solid #8494b177;color:inherit;background:var(--bg-card,transparent);font:inherit}
+.price-admin option{color:#111;background:white}
+.price-admin .pa-row{display:grid;grid-template-columns:minmax(150px,2fr) 1fr 1fr auto;align-items:end;gap:16px;border-top:1px solid #8594af44;padding:18px 0;overflow-wrap:anywhere}
+.price-admin .pa-new{grid-template-columns:1.5fr 1fr 2fr auto;align-items:center}
+.price-admin form.pa-new{align-items:end}
+.price-admin small,.price-admin section p{display:block;opacity:.8;margin-top:6px;font-size:14px}
+.price-admin section p{margin:12px 0 20px}
+.price-admin [role=status]:not(:empty){padding:12px;background:#5485ef17;margin:12px 0;border-radius:10px}
+@media(max-width:1000px){.price-admin .pa-row{grid-template-columns:1fr 1fr;gap:10px}.price-admin .pa-row>div,.price-admin form button,.price-admin .pa-new label:last-of-type{grid-column:1/-1}}

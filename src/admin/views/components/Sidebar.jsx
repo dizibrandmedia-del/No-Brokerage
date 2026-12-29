@@ -70,6 +70,7 @@ const Sidebar = ({ isMobileOpen, onClose }) => {
       isHeader: true
     },
     { to: '/users', icon: <Users size={18} />, label: 'Users & Admins' },
+    { to: '/pricing', icon: <Wallet size={18} />, label: 'Pricing & Coupons' },
     { to: '/leads', icon: <MessageSquare size={18} />, label: 'Enquiries / Leads' },
     { to: '/partners', icon: <Handshake size={18} />, label: 'Partners / Vendors' },
     { to: '/cities', icon: <MapPin size={18} />, label: 'Service Cities' },
@@ -222,7 +223,7 @@ const Sidebar = ({ isMobileOpen, onClose }) => {
               marginBottom: '14px'
             }}>
               <div className="avatar">
-                {adminProfile.full_name.charAt(0).toUpperCase()}
+                {(adminProfile?.full_name?.trim() || '?').charAt(0).toUpperCase()}
               </div>
               <div style={{ overflow: 'hidden' }}>
                 <h4 style={{ fontSize: '13px', fontWeight: 600, color: 'var(--text-primary)', whiteSpace: 'nowrap', textOverflow: 'ellipsis', overflow: 'hidden' }}>

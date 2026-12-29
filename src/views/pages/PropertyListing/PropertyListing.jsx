@@ -54,7 +54,7 @@ const PropertyListing = ({ type = 'Buy' }) => {
       try {
         let query = supabase
           .from('properties')
-          .select('*, users(full_name)');
+          .select('id,title,images,city,locality,location:city,price,bedrooms,area_sq_ft,property_type,status,is_for_sale,owner_id,furnishing,deposit,amenities');
 
         if (type === 'Buy') {
           query = query.eq('is_for_sale', true);
@@ -72,7 +72,7 @@ const PropertyListing = ({ type = 'Buy' }) => {
         if (error) {
           console.error('Error fetching properties from Supabase:', error);
         } else {
-          const mapped = (data || []).map(mapDbPropertyToUi);
+          const mapped = (data || []).map(row => ({...mapDbPropertyToUi(row), locality:row.locality || ''}));
           setProperties(mapped);
         }
       } catch (err) {
@@ -104,7 +104,7 @@ const PropertyListing = ({ type = 'Buy' }) => {
 
       if (
         deferredLocality &&
-        !p.location.toLowerCase().includes(deferredLocality.toLowerCase()) &&
+        !p.locality.toLowerCase().includes(deferredLocality.toLowerCase()) &&
         !p.name.toLowerCase().includes(deferredLocality.toLowerCase())
       )
         return false;

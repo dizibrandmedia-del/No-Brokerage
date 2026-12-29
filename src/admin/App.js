@@ -1,3 +1,4 @@
+import PricingAdmin from './views/pages/PricingAdmin';
 import React, { useState } from 'react';
 import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
 import { AuthProvider, useAuth } from './controllers/auth';
@@ -49,6 +50,7 @@ const ProtectedRoute = ({ children, path }) => {
     return <Navigate to="/login" replace />;
   }
 
+  if (path === '/pricing' && adminProfile?.role !== 'Super Admin') return <Navigate to='/' replace />;
   if (adminProfile?.role && path && !canAccessPath(adminProfile.role, path)) {
     return <Navigate to={homePathForRole(adminProfile.role)} replace />;
   }
@@ -122,6 +124,12 @@ function App() {
               <DashboardLayout>
                 <Users />
               </DashboardLayout>
+            </ProtectedRoute>
+          } />
+
+          <Route path="/pricing" element={
+            <ProtectedRoute path="/pricing">
+              <DashboardLayout><PricingAdmin /></DashboardLayout>
             </ProtectedRoute>
           } />
 

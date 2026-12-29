@@ -29,6 +29,7 @@ const navItems = [
   { path: '/reels', label: 'Reels' },
   { path: '/builders', label: 'Builders' },
   { path: '/construction', label: 'Home Services' },
+  { path: '/pricing', label: 'Pricing' },
   { path: '/careers', label: 'Careers' },
   { path: '/blogs', label: 'Blogs' },
 ];
@@ -80,6 +81,7 @@ const MainLayout = () => {
   };
 
   useEffect(() => {
+    if (location.pathname === '/pricing' || location.pathname.startsWith('/property/')) return;
     const key = 'autoPopupShown:v2';
     if (isPopupOpen) {
       localStorage.setItem(key, 'true');
@@ -94,7 +96,7 @@ const MainLayout = () => {
     }, 2500);
 
     return () => clearTimeout(timer);
-  }, [openPopup, isPopupOpen]);
+  }, [openPopup, isPopupOpen, location.pathname]);
 
   useEffect(() => {
     if (isDarkMode) {
@@ -301,6 +303,7 @@ const MainLayout = () => {
               {user && <Link to="/chat" className="mobile-nav-item" onClick={() => setIsMobileMenuOpen(false)}>Inbox</Link>}
               <Link to="/builders" className="mobile-nav-item" onClick={() => setIsMobileMenuOpen(false)}>Builders</Link>
               <Link to="/construction" className="mobile-nav-item" onClick={() => setIsMobileMenuOpen(false)}>Construction</Link>
+              <Link to="/pricing" className="mobile-nav-item" onClick={() => setIsMobileMenuOpen(false)}>Pricing</Link>
               <Link to="/careers" className="mobile-nav-item" onClick={() => setIsMobileMenuOpen(false)}>Careers</Link>
               <Link to="/blogs" className="mobile-nav-item" onClick={() => setIsMobileMenuOpen(false)}>Blogs</Link>
               {!user && (
@@ -360,6 +363,7 @@ const MainLayout = () => {
                 <Link to="/construction">Construction Services</Link>
                 <Link to="/builders">Top Builders</Link>
                 <Link to="/careers">Careers & Jobs</Link>
+                <Link to="/pricing">Pricing</Link>
                 <Link to="/blogs">Blogs & Articles</Link>
                 <Link to="/contact">Contact Us</Link>
               </div>

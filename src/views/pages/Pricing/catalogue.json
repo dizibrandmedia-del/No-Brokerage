@@ -1,0 +1,322 @@
+[
+  {
+    "id": "listings",
+    "label": "Property listings",
+    "title": "List a property",
+    "description": "Choose the property type and check how long your listing will stay active.",
+    "items": [
+      {
+        "name": "Residential Rental",
+        "detail": "30 days",
+        "original": 1998,
+        "offer": 999,
+        "monthly": false,
+        "features": []
+      },
+      {
+        "name": "House / Flat Sale",
+        "detail": "90 days",
+        "original": 3998,
+        "offer": 1999,
+        "monthly": false,
+        "features": []
+      },
+      {
+        "name": "Plot / Land",
+        "detail": "90 days",
+        "original": 3998,
+        "offer": 1999,
+        "monthly": false,
+        "features": []
+      },
+      {
+        "name": "Commercial Property",
+        "detail": "90 days",
+        "original": 4998,
+        "offer": 2499,
+        "monthly": false,
+        "features": []
+      },
+      {
+        "name": "Commercial Rental",
+        "detail": "30 days",
+        "original": 2998,
+        "offer": 1499,
+        "monthly": false,
+        "features": []
+      },
+      {
+        "name": "Warehouse / Godown",
+        "detail": "90 days",
+        "original": 5998,
+        "offer": 2999,
+        "monthly": false,
+        "features": []
+      },
+      {
+        "name": "Industrial / Factory",
+        "detail": "90 days",
+        "original": 5998,
+        "offer": 2999,
+        "monthly": false,
+        "features": []
+      },
+      {
+        "name": "Builder Projects",
+        "detail": "90 days",
+        "original": 9998,
+        "offer": 4999,
+        "monthly": false,
+        "features": []
+      }
+    ]
+  },
+  {
+    "id": "business",
+    "label": "Dealers & builders",
+    "title": "Dealer & builder subscriptions",
+    "description": "All plans include a business profile, listing dashboard, enquiry management, WhatsApp integration, payment history and renewal reminders.",
+    "items": [
+      {
+        "name": "Starter",
+        "detail": "10 listings · monthly",
+        "original": 3998,
+        "offer": 1999,
+        "monthly": true,
+        "features": []
+      },
+      {
+        "name": "Growth",
+        "detail": "25 listings · monthly",
+        "original": 7998,
+        "offer": 3999,
+        "monthly": true,
+        "features": []
+      },
+      {
+        "name": "Professional",
+        "detail": "50 listings · monthly",
+        "original": 11998,
+        "offer": 5999,
+        "monthly": true,
+        "features": []
+      },
+      {
+        "name": "Enterprise",
+        "detail": "100 listings · monthly",
+        "original": 19998,
+        "offer": 9999,
+        "monthly": true,
+        "features": []
+      }
+    ]
+  },
+  {
+    "id": "buyers",
+    "label": "Buyers & tenants",
+    "title": "Buyer & tenant subscriptions",
+    "description": "Compare search features, contact credits and plan duration.",
+    "items": [
+      {
+        "name": "Basic Search",
+        "detail": "7 days · 5 credits",
+        "original": 398,
+        "offer": 199,
+        "monthly": false,
+        "features": [
+          "Property search and basic filters",
+          "Save up to 20 properties"
+        ]
+      },
+      {
+        "name": "Smart Search",
+        "detail": "30 days · 15 credits",
+        "original": 998,
+        "offer": 499,
+        "monthly": false,
+        "features": [
+          "Advanced filters",
+          "Unlimited saved properties",
+          "WhatsApp enquiries and property alerts"
+        ]
+      },
+      {
+        "name": "Premium Access",
+        "detail": "90 days · 40 credits",
+        "original": 1998,
+        "offer": 999,
+        "monthly": false,
+        "features": [
+          "Advanced search and priority enquiries",
+          "Post a buyer requirement",
+          "Property comparison and WhatsApp alerts"
+        ]
+      },
+      {
+        "name": "VIP Access",
+        "detail": "180 days · 100 credits",
+        "original": 3998,
+        "offer": 1999,
+        "monthly": false,
+        "features": [
+          "All Premium features",
+          "Multiple requirement postings",
+          "Priority alerts and support",
+          "Dedicated assistance"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "credits",
+    "label": "Enquiry credits",
+    "title": "Contact unlocks",
+    "description": "One successful contact unlock uses one credit. Unlocking the same property again costs no extra credits.",
+    "items": [
+      {
+        "name": "5 Enquiries",
+        "detail": "One credit per unlock",
+        "original": 398,
+        "offer": 199,
+        "monthly": false,
+        "features": []
+      },
+      {
+        "name": "10 Enquiries",
+        "detail": "One credit per unlock",
+        "original": 698,
+        "offer": 349,
+        "monthly": false,
+        "features": []
+      },
+      {
+        "name": "25 Enquiries",
+        "detail": "One credit per unlock",
+        "original": 1398,
+        "offer": 699,
+        "monthly": false,
+        "features": []
+      },
+      {
+        "name": "50 Enquiries",
+        "detail": "One credit per unlock",
+        "original": 2398,
+        "offer": 1199,
+        "monthly": false,
+        "features": []
+      }
+    ]
+  },
+  {
+    "id": "requirements",
+    "label": "Requirements",
+    "title": "Post a requirement",
+    "description": "Share what you need with relevant dealers, subject to your consent.",
+    "items": [
+      {
+        "name": "Normal Requirement",
+        "detail": "Buyer or tenant",
+        "original": 398,
+        "offer": 199,
+        "monthly": false,
+        "features": []
+      },
+      {
+        "name": "Featured Requirement",
+        "detail": "Buyer or tenant",
+        "original": 798,
+        "offer": 399,
+        "monthly": false,
+        "features": []
+      },
+      {
+        "name": "Premium Requirement",
+        "detail": "Buyer or tenant",
+        "original": 1198,
+        "offer": 599,
+        "monthly": false,
+        "features": []
+      }
+    ]
+  },
+  {
+    "id": "promotions",
+    "label": "Promotions",
+    "title": "Promote a property",
+    "description": "Compare featured placements, banners and project promotions.",
+    "items": [
+      {
+        "name": "Featured Property",
+        "detail": "7 days",
+        "original": 998,
+        "offer": 499,
+        "monthly": false,
+        "features": []
+      },
+      {
+        "name": "Featured Property",
+        "detail": "30 days",
+        "original": 1998,
+        "offer": 999,
+        "monthly": false,
+        "features": []
+      },
+      {
+        "name": "Homepage Banner",
+        "detail": "7 days",
+        "original": 4998,
+        "offer": 2499,
+        "monthly": false,
+        "features": []
+      },
+      {
+        "name": "Builder Project Promotion",
+        "detail": "Billed monthly",
+        "original": 9998,
+        "offer": 4999,
+        "monthly": true,
+        "features": []
+      },
+      {
+        "name": "Social Media Promotion",
+        "detail": "Property promotion",
+        "original": 5998,
+        "offer": 2999,
+        "monthly": false,
+        "features": []
+      }
+    ]
+  },
+  {
+    "id": "leads",
+    "label": "Lead packages",
+    "title": "Lead packages",
+    "description": "For dealers and builders. Access depends on customer consent and availability.",
+    "items": [
+      {
+        "name": "10 Leads",
+        "detail": "Customer enquiries",
+        "original": 1998,
+        "offer": 999,
+        "monthly": false,
+        "features": []
+      },
+      {
+        "name": "25 Leads",
+        "detail": "Customer enquiries",
+        "original": 3998,
+        "offer": 1999,
+        "monthly": false,
+        "features": []
+      },
+      {
+        "name": "50 Leads",
+        "detail": "Customer enquiries",
+        "original": 7998,
+        "offer": 3999,
+        "monthly": false,
+        "features": []
+      }
+    ]
+  }
+]

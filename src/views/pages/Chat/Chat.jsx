@@ -41,7 +41,7 @@ const Chat = () => {
       try {
         const { data, error } = await supabase
           .from('chats')
-          .select('*, properties(title), buyers:buyer_id(*), sellers:seller_id(*), messages(content, created_at)')
+          .select('*, properties(title), buyers:buyer_id(*), sellers:seller_id(id,full_name,profile_picture_url), messages(content, created_at)')
           .or(`buyer_id.eq.${user.id},seller_id.eq.${user.id}`)
           .order('created_at', { ascending: false });
 

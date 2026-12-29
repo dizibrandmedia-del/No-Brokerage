@@ -26,6 +26,7 @@ const Refund = lazy(() => import('./views/pages/Refund/Refund'));
 const Disclaimer = lazy(() => import('./views/pages/Disclaimer/Disclaimer'));
 const DeleteAccount = lazy(() => import('./views/pages/DeleteAccount/DeleteAccount'));
 const Careers = lazy(() => import('./views/pages/Careers/Careers'));
+const Pricing = lazy(() => import('./views/pages/Pricing/Pricing'));
 const Blogs = lazy(() => import('./views/pages/Blogs/Blogs'));
 const BlogDetail = lazy(() => import('./views/pages/Blogs/BlogDetail'));
 
@@ -82,6 +83,7 @@ function App() {
                   <Route path="contact" element={<Contact />} />
                   <Route path="reels" element={<Reels />} />
                   <Route path="careers" element={<Careers />} />
+                  <Route path="pricing" element={<Pricing />} />
                   <Route path="blogs" element={<Blogs />} />
                   <Route path="blogs/:slug" element={<BlogDetail />} />
                   <Route path="chat" element={<Chat />} />

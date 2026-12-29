@@ -192,7 +192,7 @@ const Home = () => {
       try {
         const { data, error } = await supabase
           .from('properties')
-          .select('*, users(full_name)')
+          .select('id,title,images,city,location:city,price,bedrooms,area_sq_ft,property_type,status,is_for_sale,owner_id,furnishing,deposit,amenities')
           .eq('status', 'approved').in('pincode', SERVICE_AREA_PINCODES)
           .order('is_featured', { ascending: false })
           .order('approved_at', { ascending: false, nullsFirst: false })
@@ -420,7 +420,7 @@ const Home = () => {
           <div className="timeline-container">
             {[
               { icon: Search, title: '1. Search & Shortlist', desc: 'Browse through thousands of verified properties and shortlist your favorites.' },
-              { icon: Eye, title: '2. Free Site Visit', desc: 'Schedule a free site visit directly with the owner or builder.' },
+              { icon: Eye, title: '2. Site Visit', desc: 'Schedule a site visit directly with the owner or builder.' },
               { icon: ThumbsUp, title: '3. Close the Deal', desc: 'Negotiate directly and close the deal. Pay absolutely zero brokerage.' }
             ].map((step, index) => (
               <ScrollReveal key={index} direction="left" delay={index * 0.15}>
@@ -562,7 +562,7 @@ const Home = () => {
                   <li style={{ display: 'flex', gap: '0.5rem', alignItems: 'center' }}><CheckCircle size={18} className="text-success" /> Quality Assurance</li>
                 </ul>
                 <Button variant="accent" magnetic onClick={() => openPopup('Get Construction Quote', LEAD_SOURCES.CONSTRUCTION_QUOTE, LEAD_TYPES.CONSTRUCTION)}>
-                  Get Free Estimate
+                  Get Estimate
                 </Button>
               </div>
               <div className="construction-image"></div>

@@ -224,7 +224,7 @@ const Header = ({ onMenuToggle }) => {
         {adminProfile && (
           <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
             <div className="avatar" style={{ width: '32px', height: '32px', fontSize: '12px' }}>
-              {adminProfile.full_name.charAt(0).toUpperCase()}
+              {(adminProfile?.full_name?.trim() || '?').charAt(0).toUpperCase()}
             </div>
             <div className="hide-on-mobile">
               <p style={{ fontSize: '12px', fontWeight: 600 }}>{adminProfile.full_name}</p>

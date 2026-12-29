@@ -14,7 +14,20 @@ import { isAllowedPincode, LISTING_PINCODE_ERROR_MESSAGE } from '../../../contro
 
 import Button from '../../components/Button/Button';
 import LocationPickerModal from '../../components/LocationPickerModal/LocationPickerModal';
+import ListingCheckout, { SellerPayments } from './ListingCheckout';
+import useCatalogue from '../Pricing/useCatalogue';
 import './SellProperty.css';
+
+
+
+function listingPlan(listingGroup,type, purpose) {
+  const rent = purpose === 'For Rent';
+  let name = rent ? 'Residential Rental' : 'House / Flat Sale';
+  if (type.startsWith('Plot')) name = 'Plot / Land';
+  if (type.startsWith('Warehouse')) name = 'Warehouse / Godown';
+  if (/^(Shop|Office)/.test(type)) name = rent ? 'Commercial Rental' : 'Commercial Property';
+  return listingGroup.items.find(plan => plan.name === name);
+}
 
 const STEPS = [
   'Property Type',
@@ -142,11 +155,13 @@ const INITIAL_FORM_DATA = {
 };
 
 const SellProperty = () => {
+  const {catalogue,error:priceError}=useCatalogue();
   const { user, openLoginPopup } = useAuth();
   const navigate = useNavigate();
 
   // Wizard state
   const [isWizardOpen, setIsWizardOpen] = useState(false);
+  const [feePlan, setFeePlan] = useState(null);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [currentStep, setCurrentStep] = useState(0);
   const [formData, setFormData] = useState(INITIAL_FORM_DATA);
@@ -487,7 +502,7 @@ const SellProperty = () => {
     setCurrentStep(curr => curr - 1);
   };
 
-  const handleSubmit = async () => {
+  const handleSubmit = async (payment) => {
     // A second click while the first save is running must not post twice.
     if (!user || isSubmitting) return;
 
@@ -505,6 +520,12 @@ const SellProperty = () => {
     const priceValue = parseFloat(formData.price);
     if (!(priceValue > 0)) {
       alert('Please enter a valid price.');
+      return;
+    }
+
+    if (!payment) {
+      if(!catalogue) return alert(priceError||'Prices loading. Please try again.');
+      setFeePlan(listingPlan(catalogue.find(g=>g.id==='listings'),formData.property_type, formData.uploadPurpose));
       return;
     }
 
@@ -584,44 +605,24 @@ const SellProperty = () => {
         propertyData.deposit = formData.deposit ? parseFloat(formData.deposit) : 0;
       }
 
-      // 1. Insert into properties table
-      const { data: prop, error: propError } = await supabase
-        .from('properties')
-        .insert(propertyData)
-        .select('*')
-        .single();
-
-      if (propError) {
-        alert('Error creating property: ' + propError.message);
-        return;
+      const video = formData.video_url || formData.thumbnail_url ? {
+        video_url: reelVideoUrl || '', thumbnail_url: reelThumbnailUrl || uploadedImages[0],
+        caption: formData.reel_caption || 'Check out ' + propertyData.title,
+        music_url: formData.music_url || '', music_title: formData.music_title || '',
+        hashtags: (formData.hashtags || '').split(',').map(h=>h.trim()).filter(Boolean)
+      } : null;
+      let receipt = null;
+      if (payment.file) {
+        receipt = user.id + '/' + crypto.randomUUID() + '.' + payment.file.type.split('/')[1];
+        const {error} = await supabase.storage.from('web-listing-proofs').upload(receipt,payment.file);
+        if (error) throw error;
       }
-
-      // 2. Insert walkthrough reel details if provided
-      if (formData.video_url || formData.thumbnail_url) {
-        const hashtagsArray = formData.hashtags
-          ? formData.hashtags.split(',').map(h => h.trim()).filter(Boolean)
-          : [];
-
-        const { error: reelError } = await supabase
-          .from('property_reels')
-          .insert({
-            property_id: prop.id,
-            owner_id: user.id,
-            video_url: reelVideoUrl || '',
-            thumbnail_url: reelThumbnailUrl || (uploadedImages[0] || ''),
-            caption: formData.reel_caption || `Check out ${prop.title}!`,
-            music_url: formData.music_url || '',
-            music_title: formData.music_title || '',
-            hashtags: hashtagsArray,
-            status: 'active'
-          });
-
-        if (reelError) {
-          console.error('Error creating property reel:', reelError);
-        }
-      }
-
-      alert('Property listed successfully! Your property will be reviewed by admin.');
+      const {error} = await supabase.rpc('web_listing_submit',{
+        listing:propertyData,video,receipt,expected:payment.amount,code_input:payment.code,reference:payment.reference
+      });
+      if (error) throw error;
+      alert('Submitted for verification. Check your payment status on the seller dashboard.');
+      setFeePlan(null);
       setIsWizardOpen(false);
       setCurrentStep(0);
       setFormData(INITIAL_FORM_DATA);
@@ -629,7 +630,7 @@ const SellProperty = () => {
       fetchSellerProperties();
     } catch (e) {
       console.error(e);
-      alert(e?.message ? `Could not publish: ${e.message}` : 'An unexpected error occurred. Please try again.');
+      alert(e?.message ? `Could not submit. If already paid, do not pay again: ${e.message}` : 'An unexpected error occurred. Please try again.');
     } finally {
       setIsSubmitting(false);
     }
@@ -726,9 +727,9 @@ const SellProperty = () => {
       <div className="seller-teaser-screen">
         <div className="teaser-card">
           <Building size={64} style={{ color: 'var(--accent)', marginBottom: '1.5rem' }} />
-          <h2>List Your Property For Free</h2>
+          <h2>List Your Property</h2>
           <p className="text-muted" style={{ fontSize: '1.1rem', marginTop: '0.5rem' }}>
-            Reach thousands of buyers without paying a single rupee in brokerage fees. Sell or rent quickly with our easy management dashboard.
+            List your property for sale or rent. Review the listing fee and apply a coupon before submitting.
           </p>
 
           <div className="teaser-features-list">
@@ -1557,11 +1558,13 @@ const SellProperty = () => {
                 )}
                 
                 <Button type="submit" variant="primary" disabled={isSubmitting}>
-                  {currentStep === STEPS.length - 1 ? (isSubmitting ? 'Publishing…' : 'Publish Listing') : 'Next Step'} 
+                  {currentStep === STEPS.length - 1 ? (isSubmitting ? 'Publishing…' : 'Pay or use coupon') : 'Next Step'} 
                   {currentStep !== STEPS.length - 1 && <ArrowRight size={18} style={{ display: 'inline', marginLeft: '0.25rem' }} />}
                 </Button>
               </div>
             </form>
+            {feePlan && <ListingCheckout plan={feePlan} formData={formData} busy={isSubmitting} onSubmit={handleSubmit}
+              onClose={() => setFeePlan(null)} />}
           </div>
         </div>
       </div>
@@ -1571,6 +1574,7 @@ const SellProperty = () => {
   // --- SELLER DASHBOARD ---
   return (
     <div className="seller-dashboard-wrapper">
+      <SellerPayments seller={user.id} />
       <div className="seller-dashboard-header">
         <div>
           <h1 style={{ fontSize: '2.25rem', fontWeight: '800', color: 'var(--text-main)' }}>Seller Portal</h1>

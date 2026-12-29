@@ -43,7 +43,7 @@ const Reels = () => {
           // Public reels of approved listings inside the service area: the
           // same rule the mobile app uses. The database enforces the first
           // two as well.
-          .select('*, properties!inner(*, users(*))')
+          .select('*, properties!inner(id,title,images,city,location:city,price,bedrooms,area_sq_ft,property_type,status,is_for_sale,owner_id,furnishing,deposit,amenities)')
           .eq('status', 'active')
           .eq('properties.status', 'approved')
           .in('properties.pincode', SERVICE_AREA_PINCODES)
@@ -328,57 +328,7 @@ const Reels = () => {
     }
   };
 
-  const handleContactOwner = async (reel) => {
-    if (!user) {
-      openLoginPopup();
-      return;
-    }
-
-    const propertyId = reel.property_id;
-    const sellerId = reel.owner_id;
-
-    if (user.id === sellerId) {
-      showToast('This is your own listing!');
-      return;
-    }
-
-    try {
-      const { data: existingChat, error: findError } = await supabase
-        .from('chats')
-        .select('id')
-        .eq('property_id', propertyId)
-        .eq('buyer_id', user.id)
-        .eq('seller_id', sellerId)
-        .maybeSingle();
-
-      if (findError) {
-        console.error(findError);
-        return;
-      }
-
-      if (existingChat) {
-        navigate(`/chat?id=${existingChat.id}`);
-      } else {
-        const { data: newChat, error: createError } = await supabase
-          .from('chats')
-          .insert({
-            property_id: propertyId,
-            buyer_id: user.id,
-            seller_id: sellerId,
-          })
-          .select('id')
-          .single();
-
-        if (createError) {
-          alert('Failed to initiate chat: ' + createError.message);
-        } else if (newChat) {
-          navigate(`/chat?id=${newChat.id}`);
-        }
-      }
-    } catch (e) {
-      console.error(e);
-    }
-  };
+  const handleContactOwner = reel => navigate('/property/' + reel.property_id);
 
   const showToast = (message) => {
     setToastMessage(message);

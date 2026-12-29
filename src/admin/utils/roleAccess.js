@@ -13,6 +13,7 @@ const ROLE_ROUTES = {
 };
 
 export const canAccessPath = (role, pathname) => {
+  if (pathname.split('?')[0] === '/pricing') return role === 'Super Admin';
   const allowed = ROLE_ROUTES[role] || [];
   if (allowed === ALL) return true;
   const path = pathname.split('?')[0];

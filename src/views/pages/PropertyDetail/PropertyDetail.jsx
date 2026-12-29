@@ -10,6 +10,7 @@ import Button from '../../components/Button/Button';
 import ScrollReveal from '../../components/Motion/ScrollReveal';
 import TiltCard from '../../components/Motion/TiltCard';
 import { motion } from 'framer-motion';
+import PropertyAccess from './PropertyAccess';
 import './PropertyDetail.css';
 
 const containerVariants = {
@@ -30,7 +31,13 @@ const PropertyDetail = () => {
   const navigate = useNavigate();
   const { user, openLoginPopup } = useAuth();
 
-  const [property, setProperty] = useState(null);
+  const [response,setResponse]=useState(null);
+  const [revision,setRevision]=useState(0);
+  const viewer=user?.id||'guest';
+  const requestKey=id+':'+viewer+':'+revision;
+  const property=response?.key===requestKey ? response.property : null;
+  const [failed,setFailed]=useState(false);
+  const reload=()=>setRevision(n=>n+1);
   const [loading, setLoading] = useState(true);
   const [activeImageIndex, setActiveImageIndex] = useState(0);
 
@@ -43,28 +50,18 @@ const PropertyDetail = () => {
   }, [id]);
 
   useEffect(() => {
-    const fetchProperty = async () => {
-      setLoading(true);
-      try {
-        const { data, error } = await supabase
-          .from('properties')
-          .select('*, users(*)')
-          .eq('id', id)
-          .single();
-
-        if (error) {
-          console.error('Error fetching property detail:', error);
-        } else if (data) {
-          setProperty(mapDbPropertyToUi(data));
-        }
-      } catch (err) {
-        console.error(err);
-      } finally {
-        setLoading(false);
-      }
-    };
-    fetchProperty();
-  }, [id]);
+    let active=true;
+    setLoading(true);
+    setFailed(false);
+    setActiveImageIndex(0);
+    supabase.rpc('web_property_preview',{pid:id}).then(({data,error})=>{
+      if(!active)return;
+      setFailed(Boolean(error));
+      setResponse({key:requestKey,property:data?{...mapDbPropertyToUi(data),access:data}:null});
+      setLoading(false);
+    });
+    return ()=>{active=false;};
+  }, [id,requestKey]);
 
   useEffect(() => {
     if (user) {
@@ -157,7 +154,7 @@ const PropertyDetail = () => {
     }
   };
 
-  if (loading) {
+  if (loading || response?.key!==requestKey) {
     return (
       <div className="container" style={{ marginTop: '100px', padding: '2rem' }}>
         <div className="skeleton-shimmer" style={{ height: '400px', borderRadius: 'var(--radius-2xl)', marginBottom: '2rem' }} />
@@ -172,7 +169,7 @@ const PropertyDetail = () => {
   if (!property) {
     return (
       <div className="container section-padding text-center" style={{ marginTop: '80px' }}>
-        <h2>Property Not Found</h2>
+        <h2>{failed ? 'Could not load property. Please refresh.' : 'Property Not Found'}</h2>
         <Button variant="primary" onClick={() => navigate('/buy')} style={{ marginTop: '1rem' }}>
           Back to Listings
         </Button>
@@ -221,7 +218,9 @@ const PropertyDetail = () => {
         </div>
       </motion.div>
 
-      <div className="container" style={{ padding: '3rem 1rem' }}>
+      {!property.access.unlocked ? (
+        <PropertyAccess key={requestKey} access={property.access} user={user} login={openLoginPopup} reload={reload} />
+      ) : <div className="container" style={{ padding: '3rem 1rem' }}>
         <div className="property-content-grid">
           {/* Left Column: Details */}
           <div className="property-main-details">
@@ -321,6 +320,7 @@ const PropertyDetail = () => {
                 animate={{ x: 0, opacity: 1 }}
                 transition={{ delay: 0.3, type: 'spring', stiffness: 100 }}
               >
+                {property.access.phone && <a className="owner-call" href={'tel:+91'+property.access.phone}>Call owner · +91 {property.access.phone}</a>}
                 <h3>Interested in this property?</h3>
                 <p className="text-muted" style={{ marginBottom: '1.5rem', fontSize: '0.9rem' }}>
                   Fill your details and the owner will get back to you.
@@ -390,7 +390,7 @@ const PropertyDetail = () => {
             </TiltCard>
           </div>
         </div>
-      </div>
+      </div>}
     </motion.div>
   );
 };

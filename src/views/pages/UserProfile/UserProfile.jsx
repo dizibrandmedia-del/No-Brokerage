@@ -33,7 +33,7 @@ const UserProfile = () => {
       try {
         const { data, error } = await supabase
           .from('favorites')
-          .select('*, properties(*, users(*))')
+          .select('*, properties(id,title,images,city,location:city,price,bedrooms,area_sq_ft,property_type,status,is_for_sale,owner_id,furnishing,deposit,amenities)')
           .eq('user_id', user.id);
 
         if (error) {

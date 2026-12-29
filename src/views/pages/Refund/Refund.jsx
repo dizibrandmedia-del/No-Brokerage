@@ -10,7 +10,7 @@ const Refund = () => {
         <div className="container">
           <h1 style={{ fontSize: '2.8rem', fontWeight: '700', marginBottom: '0.75rem', letterSpacing: '-0.02em' }}>REFUND & CANCELLATION POLICY</h1>
           <p style={{ fontSize: '1.15rem', color: 'rgba(255,255,255,0.85)', maxWidth: '650px', margin: '0 auto' }}>
-            Guidelines regarding free services, paid promotions, and cancellation requests on No Brokerage.
+            Guidelines for services, paid promotions and cancellations on No Brokerage.
           </p>
         </div>
       </div>
@@ -20,7 +20,7 @@ const Refund = () => {
           
           <ul style={{ paddingLeft: '1.5rem', color: 'var(--text-muted)', display: 'flex', flexDirection: 'column', gap: '1.25rem' }}>
             <li>
-              <strong>Free Services:</strong> Free services are non-refundable.
+              <strong>Services provided at no charge</strong> are non-refundable.
             </li>
             <li>
               <strong>Paid Promotions & Subscriptions:</strong> Paid promotional services, featured listings, advertisements, or subscriptions are generally non-refundable once activated, unless otherwise stated.

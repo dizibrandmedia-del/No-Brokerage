@@ -50,7 +50,7 @@ const LeadPopup = () => {
   if (isBuilderJoin && (popupTitle === 'Join as Builder' || popupTitle === 'Get Details')) {
     popupTitle = 'Become a Builder Partner';
   } else if (isConstruction && (popupTitle === 'Get Construction Quote' || popupTitle === 'Get Details')) {
-    popupTitle = 'Get Free Construction Estimate';
+    popupTitle = 'Get Construction Estimate';
   }
 
   let subtitleText = 'Fill the form to get instant access to verified properties.';
@@ -61,7 +61,7 @@ const LeadPopup = () => {
     buttonText = 'Join Now';
   } else if (isConstruction) {
     subtitleText = 'Fill in your details to receive a customized construction cost estimate from our experts.';
-    buttonText = 'Get Free Estimate';
+    buttonText = 'Get Estimate';
   }
 
   const handleSubmit = async (e) => {

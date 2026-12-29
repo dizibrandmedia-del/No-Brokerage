@@ -326,7 +326,7 @@ const PropertyDetails = () => {
               </h3>
               <div style={{ display: 'flex', alignItems: 'center', gap: '12px', marginBottom: '12px' }}>
                 <div className="avatar" style={{ width: '40px', height: '40px' }}>
-                  {property.owner.full_name.charAt(0).toUpperCase()}
+                  {(property.owner?.full_name?.trim() || '?').charAt(0).toUpperCase()}
                 </div>
                 <div>
                   <h4 style={{ fontSize: '14px', fontWeight: 600 }}>{property.owner.full_name}</h4>

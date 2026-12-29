@@ -1,3 +1,4 @@
+import ListingPayments from './ListingPayments';
 import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useLeadsController } from '../../controllers/useLeadsController';
@@ -71,6 +72,7 @@ const Leads = () => {
 
   return (
     <div className="page-body">
+      <ListingPayments />
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '20px', flexWrap: 'wrap', gap: '12px' }}>
         <div>
           <h1 className="page-title">Enquiries & Leads</h1>
