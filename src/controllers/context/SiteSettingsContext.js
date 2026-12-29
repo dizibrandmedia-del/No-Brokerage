@@ -1,4 +1,4 @@
-import { publicWebsite, websiteUrl } from '../../routes';
+import { publicSupportEmail, supportEmail, publicWebsite, websiteUrl } from '../../routes';
 // src/controllers/context/SiteSettingsContext.js
 import React, { createContext, useContext, useEffect, useMemo, useState } from 'react';
 import { getSystemSetting } from '../services/systemSettingsService';
@@ -9,7 +9,7 @@ export const DEFAULT_CONTACT_INFO = {
   support_phone: '9214901596',
   support_phone_display: '+91 92149 01596',
   website_url: websiteUrl,
-  support_email: 'team@nobrokerages.online',
+  support_email: supportEmail,
 };
 
 const normalizeWhatsAppPhone = (rawPhone) => {
@@ -30,7 +30,7 @@ const normalizeContactInfo = (value = {}) => {
     support_phone: phone,
     support_phone_display: formatPhoneDisplay(phone),
     website_url: publicWebsite(value.website_url),
-    support_email: (value.support_email || DEFAULT_CONTACT_INFO.support_email).trim(),
+    support_email: publicSupportEmail(value.support_email),
   };
 };
 

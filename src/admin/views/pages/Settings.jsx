@@ -1,3 +1,4 @@
+import { publicSupportEmail, supportEmail } from '../../../routes';
 import React, { useState, useEffect } from 'react';
 import { useAuth } from '../../controllers/auth';
 import { authService } from '../../services/authService';
@@ -23,7 +24,7 @@ const DEFAULT_CONTACT_INFO = {
   support_phone: '9214901596',
   support_phone_display: '+91 92149 01596',
   website_url: 'https://nobrokerage.live',
-  support_email: 'team@nobrokerages.online'
+  support_email: supportEmail
 };
 
 const formatPhoneDisplay = (rawPhone) => {
@@ -92,7 +93,7 @@ const Settings = () => {
     try {
       const { data: contactData } = await systemSettingsService.getSetting('contact_info');
       if (contactData?.value && typeof contactData.value === 'object') {
-        setContactInfo({ ...DEFAULT_CONTACT_INFO, ...contactData.value });
+        setContactInfo({ ...DEFAULT_CONTACT_INFO, ...contactData.value, support_email: publicSupportEmail(contactData.value.support_email) });
       }
 
       const { data: crmData } = await systemSettingsService.getSetting('crm_ops');
@@ -358,7 +359,7 @@ const Settings = () => {
                   type="email"
                   value={contactInfo.support_email}
                   onChange={(e) => setContactInfo({ ...contactInfo, support_email: e.target.value })}
-                  placeholder="team@nobrokerages.online"
+                  placeholder={supportEmail}
                   style={{ width: '100%', padding: '8px 12px' }}
                 />
               </div>

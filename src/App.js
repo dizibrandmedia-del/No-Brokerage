@@ -1,6 +1,6 @@
 // src/App.js
 import React, { lazy, Suspense } from 'react';
-import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
+import { BrowserRouter as Router, Routes, Route, Navigate } from 'react-router-dom';
 import { LeadProvider } from './controllers/context/LeadContext';
 import { AuthProvider } from './controllers/context/AuthContext';
 import { SiteSettingsProvider } from './controllers/context/SiteSettingsContext';
@@ -24,7 +24,6 @@ const Privacy = lazy(() => import('./views/pages/Privacy/Privacy'));
 const Terms = lazy(() => import('./views/pages/Terms/Terms'));
 const Refund = lazy(() => import('./views/pages/Refund/Refund'));
 const Disclaimer = lazy(() => import('./views/pages/Disclaimer/Disclaimer'));
-const DeleteAccount = lazy(() => import('./views/pages/DeleteAccount/DeleteAccount'));
 const Careers = lazy(() => import('./views/pages/Careers/Careers'));
 const Pricing = lazy(() => import('./views/pages/Pricing/Pricing'));
 const Blogs = lazy(() => import('./views/pages/Blogs/Blogs'));
@@ -91,7 +90,7 @@ function App() {
                   <Route path="terms" element={<Terms />} />
                   <Route path="refund" element={<Refund />} />
                   <Route path="disclaimer" element={<Disclaimer />} />
-                  <Route path="delete-account" element={<DeleteAccount />} />
+                  <Route path="delete-account/*" element={<Navigate to="/" replace />} />
                 </Route>
               </Routes>
             </Suspense>

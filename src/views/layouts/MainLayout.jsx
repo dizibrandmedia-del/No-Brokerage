@@ -377,7 +377,6 @@ const MainLayout = () => {
                 <Link to="/terms">Terms & Conditions</Link>
                 <Link to="/refund">Refund Policy</Link>
                 <Link to="/disclaimer">Disclaimer</Link>
-                <Link to="/delete-account">Delete Account</Link>
                 {/* The admin panel is a separate site with its own login. */}
                 {ADMIN_PANEL_URL && (
                   <a href={ADMIN_PANEL_URL} target="_blank" rel="noopener noreferrer">Admin Login</a>
@@ -385,20 +384,33 @@ const MainLayout = () => {
               </div>
             </div>
 
-            {/* Newsletter/Contact */}
-            <div className="footer-col newsletter-col">
-              <h4>Stay Updated</h4>
-              <p>Subscribe to our newsletter for the latest property deals and market trends.</p>
-              <form className="newsletter-form" onSubmit={handleNewsletterSubmit}>
+            <div className="footer-col footer-contact">
+              <h4>Contact Us</h4>
+              <div className="contact-info-footer">
+                <p>Email: <a href={`mailto:${supportEmail}`} style={{ color: 'inherit' }}>{supportEmail}</a></p>
+                <p>Phone: <a href={`tel:${phoneTel}`} style={{ color: 'inherit' }}>{phoneDisplay}</a></p>
+                <p>Web: <a href={websiteUrl} target="_blank" rel="noreferrer" style={{ color: 'inherit' }}>{websiteUrl.replace(/^https?:\/\//i, '')}</a></p>
+              </div>
+            </div>
+          </div>
+          <section className="footer-updates" aria-labelledby="footer-updates-title">
+            <div>
+              <h4 id="footer-updates-title">Stay Updated</h4>
+              <p>Get the latest property deals and market updates by email.</p>
+            </div>
+            <div aria-live="polite">
+              <form className="footer-updates-form" onSubmit={handleNewsletterSubmit}>
                 <input
                   type="email"
+                  aria-label="Email for property updates"
+                  autoComplete="email"
                   placeholder="Enter your email"
-                  className="newsletter-input"
+                  className="footer-updates-input"
                   value={newsletterEmail}
                   onChange={(e) => setNewsletterEmail(e.target.value)}
                   required
                 />
-                <button type="submit" className="newsletter-btn" disabled={newsletterStatus === 'loading'}>
+                <button type="submit" className="footer-updates-btn" disabled={newsletterStatus === 'loading'}>
                   {newsletterStatus === 'loading' ? 'Subscribing...' : 'Subscribe'}
                 </button>
               </form>
@@ -412,13 +424,8 @@ const MainLayout = () => {
                   Something went wrong. Please try again.
                 </p>
               )}
-              <div className="contact-info-footer">
-                <p>Email: <a href={`mailto:${supportEmail}`} style={{ color: 'inherit' }}>{supportEmail}</a></p>
-                <p>Phone: <a href={`tel:${phoneTel}`} style={{ color: 'inherit' }}>{phoneDisplay}</a></p>
-                <p>Web: <a href={websiteUrl} target="_blank" rel="noreferrer" style={{ color: 'inherit' }}>{websiteUrl.replace(/^https?:\/\//i, '')}</a></p>
-              </div>
             </div>
-          </div>
+          </section>
           <div className="footer-bottom">
             <p>&copy; 2026 No Brokerage. All Rights Reserved.</p>
             <div className="footer-bottom-links">

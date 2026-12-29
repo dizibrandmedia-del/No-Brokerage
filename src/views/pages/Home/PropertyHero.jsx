@@ -60,9 +60,9 @@ function TotalVisitors() {
   );
 }
 
-export default function PropertyHero({ totals, onVerified, whatsappPhone }) {
+export default function PropertyHero({ onVerified, whatsappPhone }) {
   const reduceMotion = useReducedMotion();
-  const stats = [[totals?.buyCount, 'For sale'], [totals?.rentCount, 'Rentals'], [totals?.pgCount, 'PG listings'], [cities.length, 'Cities']];
+  const stats = [[100, 'For sale', '+'], [80, 'Rentals', '+'], [20, 'PG listings', '+'], [cities.length, 'Cities', '']];
   return (
     <section className="hero-section" aria-labelledby="home-heading">
       <div className="hero-bg" />
@@ -79,8 +79,8 @@ export default function PropertyHero({ totals, onVerified, whatsappPhone }) {
             <Link to="/buy">Explore Properties</Link><Link to="/sell">Post Property</Link>
           </div>
           <div className="hero-totals">
-            {stats.map(([value,label]) => Number.isFinite(value) && <div key={label}>
-              <strong>{reduceMotion ? value : <CounterNumber value={value} duration={1} />}</strong>{label}
+            {stats.map(([value,label,suffix]) => <div key={label}>
+              <strong>{reduceMotion ? value : <CounterNumber value={value} duration={1} />}{suffix}</strong>{label}
             </div>)}
             <button aria-label="Scroll to property services" onClick={() => document.querySelector('.property-benefits')?.scrollIntoView({ behavior: reduceMotion ? 'instant' : 'smooth' })}><ArrowDown size={20} /></button>
           </div>

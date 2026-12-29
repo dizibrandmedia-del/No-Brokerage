@@ -158,7 +158,6 @@ const Home = () => {
   const { openPopup } = useLeadContext();
   const { whatsappPhone } = useSiteSettings();
   const navigate = useNavigate();
-  const [totals, setTotals] = useState(null);
   const [properties, setProperties] = useState([]);
   const [loading, setLoading] = useState(true);
   const [categories, setCategories] = useState([
@@ -228,7 +227,6 @@ const Home = () => {
 
         const { count: buildersCount } = await supabase.from('builder_projects').select('*', { count: 'exact', head: true });
 
-        setTotals({ buyCount, rentCount, pgCount });
         setCategories([
           { id: 'c1', title: 'Buy Property', count: `${buyCount || 0}+`, icon: 'Home' },
           { id: 'c2', title: 'Rent Property', count: `${rentCount || 0}+`, icon: 'Key' },
@@ -276,7 +274,7 @@ const Home = () => {
   return (
     <div className="home-page">
       {/* Hero Section */}
-      <PropertyHero totals={totals} onVerified={handleOpenVerifiedListPopup} whatsappPhone={whatsappPhone} />
+      <PropertyHero onVerified={handleOpenVerifiedListPopup} whatsappPhone={whatsappPhone} />
 
       {/* Trust Section */}
       <section className="trust-section">

@@ -1,3 +1,4 @@
+import { supportEmail } from '../../routes';
 // src/controllers/services/leadService.js
 import { LEAD_STATUS } from '../../models/leadTypes';
 import { supabase } from './supabase';
@@ -87,7 +88,7 @@ export const DEFAULT_WHATSAPP_PHONE = '9214901596';
 
 let activeContactInfo = {
   support_phone: DEFAULT_WHATSAPP_PHONE,
-  support_email: 'team@nobrokerages.online',
+  support_email: supportEmail,
 };
 
 /** Keep WhatsApp/email helpers in sync with admin-managed site settings. */
